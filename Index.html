@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 Марта, Мама!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-y: auto; /* Разрешаем прокрутку */
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Стили для начального экрана с кнопкой */
+        #start-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh; /* На весь экран initially */
+            width: 100%;
+            transition: opacity 0.8s ease-out;
+        }
+
+        .tulip-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .tulip-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .tulip-button img {
+            max-width: 300px;
+            width: 90%;
+            height: auto;
+            border-radius: 50%;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .click-hint {
+            margin-top: 20px;
+            color: #d63384;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+
+        /* Стили для открытки */
+        #card-screen {
+            display: none; /* Скрыто по умолчанию */
+            width: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in;
+            padding-bottom: 50px; /* Отступ снизу для прокрутки */
+        }
+
+        .card-content {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin: 20px 0;
+            max-width: 600px;
+            width: 90%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .card-image {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .greeting-text {
+            font-size: 1.5rem;
+            color: #444;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .video-container {
+            margin-top: 30px;
+            width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .footer-note {
+            margin-top: 40px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 600px) {
+            .tulip-button img {
+                max-width: 250px;
+            }
+            .greeting-text {
+                font-size: 1.2rem;
+            }
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Начальный экран с кнопкой -->
+        <div id="start-screen">
+            <button class="tulip-button" onclick="showCard()">
+                <!-- Вставьте сюда ссылку на изображение кнопки с тюльпанами, которое я сгенерировал -->
+                <!-- Если вы сохранили изображение локально, замените src на путь к файлу -->
+                <img src="https://image.pollinations.ai/prompt/A%20beautiful%20web%20button%20design%20featuring%20a%20bouquet%20of%20red%2C%20yellow%2C%20and%20pink%20tulips.%20The%20flowers%20are%20vibrant%20and%20realistic%2C%20arranged%20elegantly%20around%20the%20text%20area%20or%20forming%20the%20shape%20of%20the%20button.%20The%20background%20is%20transparent%20or%20soft%20white%2C%20suitable%20for%20a%20website%20interface.%20High%20quality%2C%20festive%20style%20for%20International%20Women%27s%20Day?nologo=true" alt="Нажми меня">
+            </button>
+            <div class="click-hint">Нажми на цветы, чтобы открыть поздравление 💐</div>
+        </div>
+
+        <!-- Экран с открыткой -->
+        <div id="card-screen">
+            <div class="card-content">
+                <!-- Изображение открытки -->
+                <img src="https://image.pollinations.ai/prompt/A%20beautiful%20greeting%20card%20design%20for%20Mother%27s%20Day%20on%20March%208th.%20The%20card%20should%20have%20a%20warm%2C%20loving%20atmosphere%20with%20soft%20pastel%20colors%2C%20elegant%20typography%20saying%20%22Happy%20March%208th%2C%20beloved%20Mom!%22%2C%20and%20decorative%20elements%20like%20flowers%20or%20hearts.%20The%20design%20should%20be%20vertical%2C%20suitable%20for%20a%20webpage%20content%20area%2C%20high%20quality%2C%20festive%20and%20emotional%20style?nologo=true" alt="Поздравительная открытка" class="card-image">
+                
+                <div class="greeting-text">
+                    <h1>Дорогая Мама!</h1>
+                    <p>Поздравляю тебя с самым прекрасным праздником — 8 Марта!</p>
+                    <p>Ты — самый родной и любимый человек. Пусть каждый твой день будет наполнен радостью, теплом и улыбками. Спасибо за твою бесконечную любовь, заботу и поддержку!</p>
+                    <p>Люблю тебя очень сильно! 💖</p>
+                </div>
+
+                <!-- Блок для вашего видео -->
+                <div class="video-container">
+                    <!-- ЗАМЕНИТЕ 'mom_video.mp4' НА ИМЯ ВАШЕГО ФАЙЛА -->
+                    <video id="momVideo" controls loop playsinline>
+                        <source src="Милана.mp4" type="video/mp4">
+                        Ваш браузер не поддерживает видео.
+                    </video>
+                </div>
+            </div>
+            
+            <div class="footer-note">
+                Создано с любовью специально для тебя 🌸
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showCard() {
+            const startScreen = document.getElementById('start-screen');
+            const cardScreen = document.getElementById('card-screen');
+            
+            // Плавно скрываем начальный экран
+            startScreen.style.opacity = '0';
+            
+            setTimeout(() => {
+                startScreen.style.display = 'none';
+                cardScreen.style.display = 'block';
+                
+                // Небольшая задержка перед проявлением открытки для плавности
+                setTimeout(() => {
+                    cardScreen.style.opacity = '1';
+                    
+                    // Автоматически запускаем видео при открытии открытки
+                    const video = document.getElementById('momVideo');
+                    video.playbackRate = 0.5; // Устанавливаем скорость в 2 раза меньше (0.5x)
+                    video.play().catch(e => console.log("Автовоспроизведение заблокировано браузером, нужно нажать play вручную"));
+                    
+                }, 100);
+            }, 800);
+        }
+
+        // Дополнительная гарантия установки скорости видео
+        document.getElementById('momVideo').addEventListener('loadedmetadata', function() {
+            this.playbackRate = 0.5;
+        });
+        
+        document.getElementById('momVideo').addEventListener('play', function() {
+            this.playbackRate = 0.5;
+        });
+    </script>
+</body>
+</html>
